@@ -40,30 +40,35 @@ button:hover {
   transform: scale(1.05);
 }
 
+.bouquet {
+  display: none;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
 .flower {
   position: relative;
-  width: 220px;
-  height: 300px;
-  margin-top: 40px;
-  display: none;
+  width: 150px;
+  height: 200px;
   animation: fadeIn 1s ease forwards;
 }
 
 .petal {
   position: absolute;
-  width: 80px;
-  height: 130px;
+  width: 60px;
+  height: 100px;
   background: linear-gradient(to bottom, #e0aaff, #7b2cbf);
   border-radius: 50%;
-  top: 50px;
-  left: 70px;
+  top: 30px;
+  left: 45px;
   transform-origin: bottom center;
   transform: scale(0) rotate(var(--rotate));
   animation: bloom 1s ease forwards;
   overflow: hidden;
 }
 
-/* Sparkle effect */
 .sparkle {
   position: absolute;
   width: 4px;
@@ -81,24 +86,24 @@ button:hover {
 
 .center {
   position: absolute;
-  width: 70px;
-  height: 70px;
+  width: 50px;
+  height: 50px;
   background: gold;
   border-radius: 50%;
-  top: 90px;
-  left: 75px;
-  box-shadow: 0 0 25px gold;
+  top: 60px;
+  left: 50px;
+  box-shadow: 0 0 20px gold;
   transform: scale(0);
   animation: popCenter 0.8s ease forwards 0.8s;
 }
 
 .stem {
   position: absolute;
-  width: 14px;
-  height: 170px;
+  width: 10px;
+  height: 120px;
   background: #2d6a4f;
-  top: 170px;
-  left: 103px;
+  top: 120px;
+  left: 70px;
   border-radius: 10px;
   transform: scaleY(0);
   transform-origin: top;
@@ -110,18 +115,18 @@ button:hover {
   bottom: -20px;
   width: 100%;
   text-align: center;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: bold;
   opacity: 0;
   animation: showName 1.5s ease forwards 1.5s;
-  text-shadow: 0 0 15px #fff;
+  text-shadow: 0 0 10px #fff;
 }
 
 .message {
   margin-top: 20px;
   font-size: 16px;
   text-align: center;
-  max-width: 350px;
+  max-width: 400px;
   min-height: 120px;
   line-height: 1.5;
   color: #fff;
@@ -157,7 +162,7 @@ button:hover {
 }
 
 @keyframes showName {
-  to {opacity: 1; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(-5px);}
 }
 </style>
 </head>
@@ -165,18 +170,48 @@ button:hover {
 
 <button onclick="showSurprise()">Click for Surprise 💜</button>
 
-<div class="flower" id="flower">
-  <div class="petal" style="--rotate:0deg; animation-delay:0s;"></div>
-  <div class="petal" style="--rotate:45deg; animation-delay:0.1s;"></div>
-  <div class="petal" style="--rotate:90deg; animation-delay:0.2s;"></div>
-  <div class="petal" style="--rotate:135deg; animation-delay:0.3s;"></div>
-  <div class="petal" style="--rotate:180deg; animation-delay:0.4s;"></div>
-  <div class="petal" style="--rotate:225deg; animation-delay:0.5s;"></div>
-  <div class="petal" style="--rotate:270deg; animation-delay:0.6s;"></div>
-  <div class="petal" style="--rotate:315deg; animation-delay:0.7s;"></div>
-  <div class="center"></div>
-  <div class="stem"></div>
-  <div class="name">Made with Love for Sam 💜</div>
+<div class="bouquet" id="bouquet">
+  <div class="flower" id="flower1">
+    <div class="petal" style="--rotate:0deg;"></div>
+    <div class="petal" style="--rotate:45deg;"></div>
+    <div class="petal" style="--rotate:90deg;"></div>
+    <div class="petal" style="--rotate:135deg;"></div>
+    <div class="petal" style="--rotate:180deg;"></div>
+    <div class="petal" style="--rotate:225deg;"></div>
+    <div class="petal" style="--rotate:270deg;"></div>
+    <div class="petal" style="--rotate:315deg;"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="name">Made with Love 💜</div>
+  </div>
+
+  <div class="flower" id="flower2">
+    <div class="petal" style="--rotate:0deg;"></div>
+    <div class="petal" style="--rotate:45deg;"></div>
+    <div class="petal" style="--rotate:90deg;"></div>
+    <div class="petal" style="--rotate:135deg;"></div>
+    <div class="petal" style="--rotate:180deg;"></div>
+    <div class="petal" style="--rotate:225deg;"></div>
+    <div class="petal" style="--rotate:270deg;"></div>
+    <div class="petal" style="--rotate:315deg;"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="name">for Sam 💜</div>
+  </div>
+
+  <div class="flower" id="flower3">
+    <div class="petal" style="--rotate:0deg;"></div>
+    <div class="petal" style="--rotate:45deg;"></div>
+    <div class="petal" style="--rotate:90deg;"></div>
+    <div class="petal" style="--rotate:135deg;"></div>
+    <div class="petal" style="--rotate:180deg;"></div>
+    <div class="petal" style="--rotate:225deg;"></div>
+    <div class="petal" style="--rotate:270deg;"></div>
+    <div class="petal" style="--rotate:315deg;"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="name">💜💌</div>
+  </div>
 </div>
 
 <div class="message" id="message"></div>
@@ -185,8 +220,8 @@ button:hover {
 const fullMessage = `Hello Sam, pasensya kana. Eto lang muna sa ngayon yung kaya kong ibigay sayo. Kahit sa ganitong bagay lang, sana maparamdam ko na sobrang espisyal mo sakin. Mahal na mahal kita, pasensya na kung OA ako madalas hehe. Iniingatan lang po kita kase nga mahal kita. Eto na muna sa ngayon. I love you so much mwaaa 💜`;
 
 function showSurprise() {
-  const flower = document.getElementById("flower");
-  flower.style.display = "block";
+  const bouquet = document.getElementById("bouquet");
+  bouquet.style.display = "flex";
   typeMessage(fullMessage, "message", 0);
   createSparkles();
 }
@@ -213,11 +248,11 @@ for (let i = 0; i < 20; i++) {
 function createSparkles() {
   const petals = document.querySelectorAll(".petal");
   petals.forEach(petal => {
-    for (let i = 0; i < 8; i++) { // number of sparkles per petal
+    for (let i = 0; i < 8; i++) {
       const sparkle = document.createElement("div");
       sparkle.className = "sparkle";
       sparkle.style.top = Math.random() * 100 + "px";
-      sparkle.style.left = Math.random() * 80 + "px";
+      sparkle.style.left = Math.random() * 60 + "px";
       sparkle.style.animationDelay = (Math.random() * 1.2) + "s";
       petal.appendChild(sparkle);
     }
