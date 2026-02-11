@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Made with Love for Sam 💜</title>
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(-45deg, #e0aaff, #c77dff, #9d4edd, #7b2cbf);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  background-color: #5a189a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #7b2cbf;
+  transform: scale(1.05);
+}
+
+.flower {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  margin-top: 40px;
+  display: none;
+  animation: fadeIn 1s ease forwards;
+}
+
+.petal {
+  position: absolute;
+  width: 80px;
+  height: 130px;
+  background: linear-gradient(to bottom, #e0aaff, #7b2cbf);
+  border-radius: 50%;
+  top: 50px;
+  left: 70px;
+  transform-origin: bottom center;
+  transform: scale(0) rotate(var(--rotate));
+  animation: bloom 1s ease forwards;
+  overflow: hidden;
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkleAnim 1.2s infinite;
+}
+
+@keyframes sparkleAnim {
+  0%, 100% {opacity: 0; transform: scale(0);}
+  50% {opacity: 1; transform: scale(1.2);}
+}
+
+.center {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: gold;
+  border-radius: 50%;
+  top: 90px;
+  left: 75px;
+  box-shadow: 0 0 25px gold;
+  transform: scale(0);
+  animation: popCenter 0.8s ease forwards 0.8s;
+}
+
+.stem {
+  position: absolute;
+  width: 14px;
+  height: 170px;
+  background: #2d6a4f;
+  top: 170px;
+  left: 103px;
+  border-radius: 10px;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: growStem 1s ease forwards 0.5s;
+}
+
+.name {
+  position: absolute;
+  bottom: -20px;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  opacity: 0;
+  animation: showName 1.5s ease forwards 1.5s;
+  text-shadow: 0 0 15px #fff;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 16px;
+  text-align: center;
+  max-width: 350px;
+  min-height: 120px;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+@keyframes bloom {
+  to {transform: scale(1) rotate(var(--rotate));}
+}
+
+@keyframes popCenter {
+  to {transform: scale(1);}
+}
+
+@keyframes growStem {
+  to {transform: scaleY(1);}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes showName {
+  to {opacity: 1; transform: translateY(-10px);}
+}
+</style>
+</head>
+<body>
+
+<button onclick="showSurprise()">Click for Surprise 💜</button>
+
+<div class="flower" id="flower">
+  <div class="petal" style="--rotate:0deg; animation-delay:0s;"></div>
+  <div class="petal" style="--rotate:45deg; animation-delay:0.1s;"></div>
+  <div class="petal" style="--rotate:90deg; animation-delay:0.2s;"></div>
+  <div class="petal" style="--rotate:135deg; animation-delay:0.3s;"></div>
+  <div class="petal" style="--rotate:180deg; animation-delay:0.4s;"></div>
+  <div class="petal" style="--rotate:225deg; animation-delay:0.5s;"></div>
+  <div class="petal" style="--rotate:270deg; animation-delay:0.6s;"></div>
+  <div class="petal" style="--rotate:315deg; animation-delay:0.7s;"></div>
+  <div class="center"></div>
+  <div class="stem"></div>
+  <div class="name">Made with Love for Sam 💜</div>
+</div>
+
+<div class="message" id="message"></div>
+
+<script>
+const fullMessage = `Hello Sam, pasensya kana. Eto lang muna sa ngayon yung kaya kong ibigay sayo. Kahit sa ganitong bagay lang, sana maparamdam ko na sobrang espisyal mo sakin. Mahal na mahal kita, pasensya na kung OA ako madalas hehe. Iniingatan lang po kita kase nga mahal kita. Eto na muna sa ngayon. I love you so much mwaaa 💜`;
+
+function showSurprise() {
+  const flower = document.getElementById("flower");
+  flower.style.display = "block";
+  typeMessage(fullMessage, "message", 0);
+  createSparkles();
+}
+
+/* Typewriter effect */
+function typeMessage(text, elementId, index) {
+  if (index < text.length) {
+    document.getElementById(elementId).innerHTML += text.charAt(index);
+    setTimeout(() => typeMessage(text, elementId, index + 1), 40);
+  }
+}
+
+/* Generate floating hearts */
+for (let i = 0; i < 20; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+}
+
+/* Sparkles on petals */
+function createSparkles() {
+  const petals = document.querySelectorAll(".petal");
+  petals.forEach(petal => {
+    for (let i = 0; i < 8; i++) { // number of sparkles per petal
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.top = Math.random() * 100 + "px";
+      sparkle.style.left = Math.random() * 80 + "px";
+      sparkle.style.animationDelay = (Math.random() * 1.2) + "s";
+      petal.appendChild(sparkle);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
