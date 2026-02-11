@@ -3,6 +3,7 @@
 <head>
 <title>Made with Love for Sam 💜</title>
 <style>
+/* BODY AND BACKGROUND */
 body {
   margin: 0;
   background: linear-gradient(-45deg, #e0aaff, #c77dff, #9d4edd, #7b2cbf);
@@ -16,6 +17,7 @@ body {
   font-family: Arial, sans-serif;
   overflow: hidden;
   color: white;
+  position: relative;
 }
 
 @keyframes gradientBG {
@@ -24,6 +26,7 @@ body {
   100% {background-position: 0% 50%;}
 }
 
+/* BUTTON */
 button {
   padding: 12px 25px;
   font-size: 18px;
@@ -40,12 +43,13 @@ button:hover {
   transform: scale(1.05);
 }
 
+/* BOUQUET */
 .bouquet {
   display: none;
-  flex-direction: row;
-  justify-content: center;
-  gap: 30px;
-  margin-top: 40px;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
 }
 
 .flower {
@@ -130,6 +134,8 @@ button:hover {
   min-height: 120px;
   line-height: 1.5;
   color: #fff;
+  z-index: 2;
+  position: relative;
 }
 
 .heart {
@@ -139,6 +145,20 @@ button:hover {
   animation: float 6s linear infinite;
 }
 
+/* Glow overlay */
+#glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 80%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* ANIMATIONS */
 @keyframes float {
   0% {transform: translateY(100vh); opacity: 1;}
   100% {transform: translateY(-10vh); opacity: 0;}
@@ -171,7 +191,8 @@ button:hover {
 <button onclick="showSurprise()">Click for Surprise 💜</button>
 
 <div class="bouquet" id="bouquet">
-  <div class="flower" id="flower1">
+  <!-- Flower 1 -->
+  <div class="flower">
     <div class="petal" style="--rotate:0deg;"></div>
     <div class="petal" style="--rotate:45deg;"></div>
     <div class="petal" style="--rotate:90deg;"></div>
@@ -184,8 +205,8 @@ button:hover {
     <div class="stem"></div>
     <div class="name">Made with Love 💜</div>
   </div>
-
-  <div class="flower" id="flower2">
+  <!-- Flower 2 -->
+  <div class="flower">
     <div class="petal" style="--rotate:0deg;"></div>
     <div class="petal" style="--rotate:45deg;"></div>
     <div class="petal" style="--rotate:90deg;"></div>
@@ -196,10 +217,10 @@ button:hover {
     <div class="petal" style="--rotate:315deg;"></div>
     <div class="center"></div>
     <div class="stem"></div>
-    <div class="name">for Sam 💜</div>
+    <div class="name">For Sam 💜</div>
   </div>
-
-  <div class="flower" id="flower3">
+  <!-- Flower 3 -->
+  <div class="flower">
     <div class="petal" style="--rotate:0deg;"></div>
     <div class="petal" style="--rotate:45deg;"></div>
     <div class="petal" style="--rotate:90deg;"></div>
@@ -215,6 +236,7 @@ button:hover {
 </div>
 
 <div class="message" id="message"></div>
+<div id="glow"></div>
 
 <script>
 const fullMessage = `Hello Sam, pasensya kana. Eto lang muna sa ngayon yung kaya kong ibigay sayo. Kahit sa ganitong bagay lang, sana maparamdam ko na sobrang espisyal mo sakin. Mahal na mahal kita, pasensya na kung OA ako madalas hehe. Iniingatan lang po kita kase nga mahal kita. Eto na muna sa ngayon. I love you so much mwaaa 💜`;
@@ -226,15 +248,23 @@ function showSurprise() {
   createSparkles();
 }
 
-/* Typewriter effect */
+/* TYPEWRITER EFFECT WITH GLOW */
 function typeMessage(text, elementId, index) {
   if (index < text.length) {
     document.getElementById(elementId).innerHTML += text.charAt(index);
+
+    // Glow flicker
+    const glow = document.getElementById("glow");
+    glow.style.opacity = Math.random() * 0.3;
+
     setTimeout(() => typeMessage(text, elementId, index + 1), 40);
+  } else {
+    document.getElementById("glow").style.transition = "opacity 2s ease";
+    document.getElementById("glow").style.opacity = 0;
   }
 }
 
-/* Generate floating hearts */
+/* FLOATING HEARTS */
 for (let i = 0; i < 20; i++) {
   let heart = document.createElement("div");
   heart.className = "heart";
@@ -244,7 +274,7 @@ for (let i = 0; i < 20; i++) {
   document.body.appendChild(heart);
 }
 
-/* Sparkles on petals */
+/* SPARKLES ON PETALS */
 function createSparkles() {
   const petals = document.querySelectorAll(".petal");
   petals.forEach(petal => {
@@ -262,3 +292,4 @@ function createSparkles() {
 
 </body>
 </html>
+
